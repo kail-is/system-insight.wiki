@@ -67,10 +67,9 @@ CREATE TABLE top_ranking (
 1. 클라이언트가 게임 점수 등록 요청
 2. GameRankingController에서 요청 수신
 3. GameRankingService에서 처리:
-   - 원천 데이터 테이블에 점수 기록
-   - TOP10 최소 점수와 비교
    - 아웃박스 테이블에 이벤트 기록
-   - 필요시 TOP10 테이블 즉시 업데이트
+   - TOP10 최소 점수와 비교
+   - 최소 점수보다 높을 경우 TOP10 테이블 즉시 업데이트
 4. 사용자에게 현재 순위 응답
 
 ### 2. 백그라운드 프로세스
@@ -97,7 +96,13 @@ CREATE TABLE top_ranking (
 - Spring Events
 - Swagger 3
 
-## 모니터링
+## 알림 시스템
+
+![discord alert](https://i.postimg.cc/MHNZR7SQ/2025-05-15-8-14-09.png)
+
+* Discord 알림을 활용: 순위 변동 시의 알림 적용
+
+## 모니터링 (추후 고려 사항)
 
 - 이벤트 처리 상태 모니터링
 - TOP10 테이블 업데이트 지연 모니터링
